@@ -50,7 +50,7 @@
    ════════════════════════════════════════════ */
 .rbe-card {
   width: 100%;
-  background: rgba(12, 2, 30, 0.90) !important;
+  background: #0d0120 !important;
   border: 1.5px solid rgba(212, 175, 55, 0.50) !important;
   border-radius: 24px !important;
   box-shadow:
