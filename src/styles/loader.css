@@ -1,0 +1,199 @@
+/* ═══════════════════════════════════════════
+   RsBetExch — Premium Loader
+   ═══════════════════════════════════════════ */
+
+.rbe-loader-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  background: radial-gradient(ellipse at 50% 40%,
+    rgba(40, 0, 80, 1) 0%,
+    rgba(15, 0, 35, 1) 45%,
+    rgba(4, 0, 14, 1)  100%
+  );
+}
+
+/* ══════════════════════════════════════
+   CENTER STACK  — logo + all rings
+   ══════════════════════════════════════ */
+.rbe-ldr-stack {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+/* ── Pulsing glow rings ──────────────── */
+.rbe-ldr-ring {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 50%;
+  border-style: solid;
+  border-color: transparent;
+}
+
+.rbe-ldr-ring-1 {
+  width: 180px;
+  height: 180px;
+  border-width: 1.5px;
+  border-color: rgba(212,175,55,0.45);
+  animation: ldrPulse 2.4s ease-in-out infinite;
+}
+
+.rbe-ldr-ring-2 {
+  width: 210px;
+  height: 210px;
+  border-width: 1px;
+  border-color: rgba(138,43,226,0.28);
+  animation: ldrPulse 2.4s 0.4s ease-in-out infinite;
+}
+
+.rbe-ldr-ring-3 {
+  width: 240px;
+  height: 240px;
+  border-width: 1px;
+  border-color: rgba(212,175,55,0.10);
+  animation: ldrPulse 2.4s 0.8s ease-in-out infinite;
+}
+
+@keyframes ldrPulse {
+  0%,100% { transform: scale(1);    opacity: 0.55; }
+  50%     { transform: scale(1.07); opacity: 1;    }
+}
+
+/* ── Gold arc spinner ────────────────── */
+.rbe-ldr-arc {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 158px;
+  height: 158px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: #D4AF37;
+  border-right-color: rgba(212,175,55,0.22);
+  animation: ldrSpin 0.95s linear infinite;
+}
+
+/* Purple counter-arc */
+.rbe-ldr-arc-2 {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 138px;
+  height: 138px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-bottom-color: #cc44ff;
+  border-left-color: rgba(204,68,255,0.18);
+  animation: ldrSpinRev 1.4s linear infinite;
+}
+
+@keyframes ldrSpin    { to { transform: rotate(360deg);  } }
+@keyframes ldrSpinRev { to { transform: rotate(-360deg); } }
+
+/* ── Logo circle ─────────────────────── */
+.rbe-ldr-logo {
+  position: relative;
+  z-index: 4;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.025);
+  border: 1.5px solid rgba(212,175,55,0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 28px rgba(212,175,55,0.32),
+    0 0 64px rgba(138,43,226,0.22),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+  animation: ldrLogoIn 0.7s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.rbe-ldr-logo img {
+  width: 98px;
+  height: 98px;
+  object-fit: contain;
+  border-radius: 50%;
+  animation: ldrGlow 2.8s ease-in-out infinite;
+}
+
+@keyframes ldrLogoIn {
+  from { opacity: 0; transform: scale(0.55); }
+  to   { opacity: 1; transform: scale(1);    }
+}
+
+@keyframes ldrGlow {
+  0%,100% { filter: drop-shadow(0 0 10px rgba(212,175,55,0.55)); }
+  50%     { filter: drop-shadow(0 0 26px rgba(212,175,55,1)) drop-shadow(0 0 44px rgba(204,68,255,0.55)); }
+}
+
+/* ══════════════════════════════════════
+   TEXT SECTION
+   ══════════════════════════════════════ */
+.rbe-ldr-brand {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  line-height: 1;
+  margin-bottom: 16px;
+  animation: ldrFadeUp 0.6s 0.25s both;
+}
+
+.rbe-ldr-brand .rs   { color: #D4AF37; text-shadow: 0 0 18px rgba(212,175,55,1);    }
+.rbe-ldr-brand .bet  { color: #ffffff; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+.rbe-ldr-brand .exch { color: #cc44ff; text-shadow: 0 0 18px rgba(204,68,255,1);    }
+
+/* ── Progress bar ────────────────────── */
+.rbe-ldr-bar-track {
+  width: 200px;
+  height: 3px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  animation: ldrFadeUp 0.6s 0.35s both;
+}
+
+.rbe-ldr-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #7b5200, #D4AF37, #f5d060, #cc44ff);
+  animation: ldrFill 2.3s cubic-bezier(0.4,0,0.2,1) both;
+}
+
+@keyframes ldrFill {
+  from { width: 0%;   }
+  to   { width: 100%; }
+}
+
+/* ── Sub label ───────────────────────── */
+.rbe-ldr-sub {
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.32);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  animation: ldrFadeUp 0.6s 0.45s both, ldrBlink 1.6s 0.8s ease-in-out infinite;
+}
+
+/* ── Shared keyframes ────────────────── */
+@keyframes ldrFadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes ldrBlink {
+  0%,100% { opacity: 0.32; }
+  50%     { opacity: 0.90; }
+}

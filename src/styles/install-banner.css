@@ -1,0 +1,123 @@
+/* ═══════════════════════════════════════════
+   RsBetExch — PWA Install Banner
+   ═══════════════════════════════════════════ */
+
+.rbe-install-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9000;
+  padding: 10px 16px;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 0, 28, 0.96) 0%,
+    rgba(28, 0, 55, 0.96) 50%,
+    rgba(10, 0, 28, 0.96) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  animation: rbeSlideDown 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes rbeSlideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+.rbe-install-inner {
+  max-width: 540px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ── Left side ───────────────────────────── */
+.rbe-install-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rbe-install-icon {
+  font-size: 22px;
+  color: #D4AF37;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(212,175,55,0.6));
+}
+
+.rbe-install-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rbe-install-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.rbe-install-desc {
+  font-size: 11px;
+  color: rgba(212, 175, 55, 0.75);
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+/* ── Actions ─────────────────────────────── */
+.rbe-install-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.rbe-install-btn {
+  padding: 7px 18px;
+  background: linear-gradient(135deg, #b8860b, #D4AF37, #f5d060, #D4AF37, #b8860b);
+  background-size: 200% 100%;
+  border: none;
+  border-radius: 8px;
+  color: #1a0030;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2px 12px rgba(212, 175, 55, 0.40);
+  transition: background-position 0.4s, transform 0.15s, box-shadow 0.2s;
+}
+
+.rbe-install-btn:hover {
+  background-position: 100% 0;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 18px rgba(212, 175, 55, 0.60);
+}
+
+.rbe-dismiss-btn {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.50);
+  font-size: 13px;
+  padding: 7px 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s, background 0.2s;
+}
+
+.rbe-dismiss-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
