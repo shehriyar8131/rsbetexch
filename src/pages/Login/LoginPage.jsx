@@ -28,7 +28,7 @@ export default function LoginPage() {
 
       <Container fluid="sm">
         <Row className="justify-content-center">
-          <Col xs={12} sm={10} md={7} lg={6} xl={5} xxl={4}>
+          <Col xs={11} sm={9} md={7} lg={5} xl={4} xxl={4}>
 
             <Card className="rbe-card border-0 text-center">
               <Card.Body className="p-4 p-sm-5">
