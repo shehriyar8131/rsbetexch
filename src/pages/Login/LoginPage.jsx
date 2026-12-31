@@ -28,10 +28,10 @@ export default function LoginPage() {
 
       <Container fluid="sm">
         <Row className="justify-content-center">
-          <Col xs={12} sm={10} md={8} lg={6} xl={5} xxl={4}>
+          <Col xs={12} sm={10} md={7} lg={6} xl={5} xxl={4}>
 
-            <Card className="rbe-card border-0 text-center px-2 px-sm-3 px-md-4 py-4">
-              <Card.Body className="p-3 p-sm-4">
+            <Card className="rbe-card border-0 text-center">
+              <Card.Body className="p-4 p-sm-5">
 
                 {/* Logo */}
                 <div className="d-flex justify-content-center mb-3">
@@ -39,8 +39,8 @@ export default function LoginPage() {
                     <img
                       src={logo}
                       alt="RsBetExch – Pakistan's No.1 Sports Betting Exchange"
-                      width="102"
-                      height="102"
+                      width="118"
+                      height="118"
                     />
                   </div>
                 </div>
