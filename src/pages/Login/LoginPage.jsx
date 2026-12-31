@@ -8,28 +8,20 @@ import '../../styles/login.css'
 
 const WHATSAPP = 'https://wa.me/923417188431'
 
-/* ── Premium toast content ─────────────────── */
 function DevToast({ toastId }) {
   return (
     <div className="rbe-toast">
-      {/* Animated gold bar */}
       <div className="rbe-toast-bar" />
-
-      {/* Header */}
       <div className="rbe-toast-head">
         <div className="rbe-toast-icon">
-          <i className="bi bi-tools" style={{ color: '#D4AF37' }} />
+          <i className="bi bi-tools" style={{ color: '#F0C040' }} />
         </div>
         <span className="rbe-toast-title">Website Under Development</span>
       </div>
-
-      {/* Body */}
       <p className="rbe-toast-body">
         Hamari site abhi develop ho rahi hai.<br />
         ID lene ke liye WhatsApp karo:
       </p>
-
-      {/* WhatsApp CTA */}
       <a
         href={WHATSAPP}
         target="_blank"
@@ -45,7 +37,6 @@ function DevToast({ toastId }) {
   )
 }
 
-/* ── Main component ────────────────────────── */
 export default function LoginPage() {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
@@ -54,7 +45,6 @@ export default function LoginPage() {
   const handleSubmit = (e) => {
     e.preventDefault()
     setLoading(true)
-
     setTimeout(() => {
       setLoading(false)
       toast(
@@ -62,13 +52,12 @@ export default function LoginPage() {
         {
           duration: 9000,
           style: {
-            background: 'linear-gradient(145deg, #0d0120, #130228)',
-            border: '1px solid rgba(212,175,55,0.40)',
-            borderRadius: '16px',
-            padding: '18px 20px',
+            background: 'rgba(16, 3, 36, 0.96)',
+            border: '1px solid rgba(212,175,55,0.38)',
+            borderRadius: '18px',
+            padding: '20px 22px',
             maxWidth: '360px',
-            boxShadow:
-              '0 0 0 1px rgba(212,175,55,0.08), 0 12px 40px rgba(0,0,0,0.70), 0 0 30px rgba(212,175,55,0.10)',
+            boxShadow: '0 0 0 1px rgba(212,175,55,0.07), 0 16px 48px rgba(0,0,0,0.65), 0 0 32px rgba(212,175,55,0.09)',
           },
           icon: null,
         }
@@ -88,7 +77,7 @@ export default function LoginPage() {
             <Card className="rbe-card border-0 text-center">
               <Card.Body className="p-4 p-sm-5">
 
-                {/* Logo */}
+                {/* ── Logo ── */}
                 <div className="d-flex justify-content-center mb-3">
                   <div className="rbe-logo-ring">
                     <img
@@ -99,7 +88,7 @@ export default function LoginPage() {
                   </div>
                 </div>
 
-                {/* Brand */}
+                {/* ── Brand ── */}
                 <h1 className="rbe-brand mb-1">
                   <span className="rs">Rs</span>
                   <span className="bet">Bet</span>
@@ -109,13 +98,12 @@ export default function LoginPage() {
 
                 <div className="rbe-divider mb-4" />
 
-                {/* ── FORM ── */}
+                {/* ── Form ── */}
                 <Form onSubmit={handleSubmit} autoComplete="off">
 
-                  {/* Username */}
-                  <Form.Group className="mb-3">
+                  <Form.Group className="mb-3 text-start">
                     <label className="rbe-label">
-                      <i className="bi bi-person-fill me-1" />Username
+                      <i className="bi bi-person-fill" /> Username
                     </label>
                     <InputGroup className="rbe-input-group">
                       <InputGroup.Text>
@@ -123,7 +111,7 @@ export default function LoginPage() {
                       </InputGroup.Text>
                       <Form.Control
                         type="text"
-                        placeholder="Enter your username"
+                        placeholder="Enter username"
                         value={username}
                         onChange={e => setUsername(e.target.value)}
                         autoComplete="off"
@@ -137,10 +125,9 @@ export default function LoginPage() {
                     </InputGroup>
                   </Form.Group>
 
-                  {/* Password */}
-                  <Form.Group className="mb-4">
+                  <Form.Group className="mb-4 text-start">
                     <label className="rbe-label">
-                      <i className="bi bi-lock-fill me-1" />Password
+                      <i className="bi bi-lock-fill" /> Password
                     </label>
                     <InputGroup className="rbe-input-group">
                       <InputGroup.Text>
@@ -148,7 +135,7 @@ export default function LoginPage() {
                       </InputGroup.Text>
                       <Form.Control
                         type="password"
-                        placeholder="Enter your password"
+                        placeholder="Enter password"
                         value={password}
                         onChange={e => setPassword(e.target.value)}
                         autoComplete="new-password"
@@ -159,7 +146,6 @@ export default function LoginPage() {
                     </InputGroup>
                   </Form.Group>
 
-                  {/* Submit */}
                   <div className="d-grid">
                     <Button
                       type="submit"
@@ -168,15 +154,9 @@ export default function LoginPage() {
                       size="lg"
                     >
                       {loading ? (
-                        <>
-                          <i className="bi bi-arrow-repeat rbe-spin me-2" />
-                          Logging in…
-                        </>
+                        <><i className="bi bi-arrow-repeat rbe-spin me-2" />Logging in…</>
                       ) : (
-                        <>
-                          <i className="bi bi-box-arrow-in-right me-2" />
-                          Login
-                        </>
+                        <><i className="bi bi-box-arrow-in-right me-2" />Login</>
                       )}
                     </Button>
                   </div>

@@ -1,62 +1,57 @@
 /* ═══════════════════════════════════════════════
-   RsBetExch — Login Page
+   RsBetExch — Login Page  (Premium Redesign)
    ═══════════════════════════════════════════════ */
 
 /* ── Background ──────────────────────────────── */
 .rbe-bg {
-  position: fixed;
-  inset: 0;
+  position: fixed; inset: 0;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   z-index: 0;
 }
 .rbe-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
+  position: fixed; inset: 0; z-index: 1;
   background: linear-gradient(
     135deg,
-    rgba(6,0,20,0.68) 0%,
-    rgba(28,0,55,0.52) 50%,
-    rgba(6,0,20,0.72) 100%
+    rgba(6,0,20,0.60) 0%,
+    rgba(28,0,55,0.42) 50%,
+    rgba(6,0,20,0.65) 100%
   );
   pointer-events: none;
 }
 .rbe-particles {
-  position: fixed;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  overflow: hidden;
+  position: fixed; inset: 0; z-index: 2;
+  pointer-events: none; overflow: hidden;
 }
 .rbe-page {
-  position: relative;
-  z-index: 3;
+  position: relative; z-index: 3;
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: flex; align-items: center; justify-content: center;
   padding: 24px 16px;
 }
 
 /* ════════════════════════════════════════════
-   CARD
+   CARD  — glass with subtle purple tint
    ════════════════════════════════════════════ */
 .rbe-card {
   width: 100%;
-  background: #0d0120 !important;
-  border: 1.5px solid rgba(212,175,55,0.45) !important;
-  border-radius: 24px !important;
+  background: rgba(18, 4, 38, 0.72) !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+  border: 1px solid rgba(212,175,55,0.38) !important;
+  border-radius: 28px !important;
   box-shadow:
-    0 0 0 1px rgba(212,175,55,0.07),
-    0 0 40px rgba(212,175,55,0.16),
-    0 0 80px rgba(138,43,226,0.12),
-    0 24px 60px rgba(0,0,0,0.70) !important;
-  animation: rbeCardIn 0.8s cubic-bezier(0.22,1,0.36,1) both;
+    inset 0 1px 0 rgba(255,255,255,0.08),
+    inset 0 -1px 0 rgba(212,175,55,0.06),
+    0 0 0 1px rgba(212,175,55,0.06),
+    0 8px 32px rgba(0,0,0,0.45),
+    0 0 60px rgba(138,43,226,0.12),
+    0 0 120px rgba(212,175,55,0.08) !important;
+  animation: rbeCardIn 0.75s cubic-bezier(0.22,1,0.36,1) both;
 }
 @keyframes rbeCardIn {
-  from { opacity:0; transform: translateY(28px) scale(0.97); }
+  from { opacity:0; transform: translateY(32px) scale(0.96); }
   to   { opacity:1; transform: translateY(0)    scale(1);    }
 }
 
@@ -64,115 +59,101 @@
    LOGO
    ════════════════════════════════════════════ */
 .rbe-logo-ring {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 130px; height: 130px;
-  max-width: 28vw; max-height: 28vw;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 128px; height: 128px;
+  max-width: 30vw; max-height: 30vw;
   border-radius: 50%;
-  border: 2px solid rgba(212,175,55,0.60);
-  background: rgba(255,255,255,0.03);
+  border: 2px solid rgba(212,175,55,0.55);
+  background: rgba(255,255,255,0.04);
   box-shadow:
-    0 0 0 6px rgba(212,175,55,0.07),
-    0 0 30px rgba(212,175,55,0.45),
-    0 0 65px rgba(138,43,226,0.28);
-  animation: rbeLogoPulse 3s ease-in-out infinite;
+    0 0 0 8px rgba(212,175,55,0.06),
+    0 0 32px rgba(212,175,55,0.40),
+    0 0 70px rgba(138,43,226,0.25);
+  animation: rbeLogoPulse 3.2s ease-in-out infinite;
 }
 .rbe-logo-ring img {
   width: 108px; height: 108px;
-  max-width: 22vw; max-height: 22vw;
-  object-fit: contain;
-  border-radius: 50%;
-  filter: drop-shadow(0 0 12px rgba(212,175,55,0.60));
+  max-width: 24vw; max-height: 24vw;
+  object-fit: contain; border-radius: 50%;
+  filter: drop-shadow(0 0 14px rgba(212,175,55,0.65));
 }
 @keyframes rbeLogoPulse {
-  0%,100% { box-shadow: 0 0 0 6px rgba(212,175,55,0.07), 0 0 30px rgba(212,175,55,0.45), 0 0 65px rgba(138,43,226,0.28); }
-  50%     { box-shadow: 0 0 0 10px rgba(212,175,55,0.12), 0 0 50px rgba(212,175,55,0.70), 0 0 95px rgba(138,43,226,0.46); }
+  0%,100% { box-shadow: 0 0 0 8px rgba(212,175,55,0.06), 0 0 32px rgba(212,175,55,0.40), 0 0 70px rgba(138,43,226,0.25); }
+  50%     { box-shadow: 0 0 0 12px rgba(212,175,55,0.10), 0 0 52px rgba(212,175,55,0.65), 0 0 100px rgba(138,43,226,0.42); }
 }
 
 /* ════════════════════════════════════════════
    BRAND
    ════════════════════════════════════════════ */
 .rbe-brand {
-  font-size: clamp(28px,6vw,40px);
-  font-weight: 900;
-  letter-spacing: 2px;
-  line-height: 1;
+  font-size: clamp(30px, 6.5vw, 42px);
+  font-weight: 900; letter-spacing: 2px; line-height: 1;
   animation: rbeFadeDown 0.6s 0.15s both;
 }
-.rbe-brand .rs   { color: #D4AF37; text-shadow: 0 0 20px rgba(212,175,55,0.95); }
-.rbe-brand .bet  { color: #ffffff; }
-.rbe-brand .exch { color: #cc44ff; text-shadow: 0 0 20px rgba(204,68,255,0.95); }
+.rbe-brand .rs   { color: #F0C040; text-shadow: 0 0 24px rgba(240,192,64,0.90); }
+.rbe-brand .bet  { color: #ffffff; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
+.rbe-brand .exch { color: #dd55ff; text-shadow: 0 0 24px rgba(221,85,255,0.90); }
 
 .rbe-tagline {
-  font-size: clamp(9px,1.8vw,11px);
-  font-weight: 700;
-  color: #D4AF37;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  opacity: 0.88;
+  font-size: clamp(9px, 1.8vw, 11px);
+  font-weight: 600; color: rgba(240,192,64,0.85);
+  letter-spacing: 3px; text-transform: uppercase;
   animation: rbeFadeDown 0.6s 0.22s both;
 }
 
 /* ── Divider ─────────────────────────────────── */
 .rbe-divider {
-  height: 1.5px;
+  height: 1px;
   background: linear-gradient(90deg,
     transparent 0%,
-    rgba(212,175,55,0.75) 25%,
-    rgba(255,255,255,0.40) 50%,
-    rgba(204,68,255,0.65) 75%,
+    rgba(212,175,55,0.60) 20%,
+    rgba(255,255,255,0.35) 50%,
+    rgba(204,68,255,0.55) 80%,
     transparent 100%
   );
-  box-shadow: 0 0 8px rgba(212,175,55,0.30);
   animation: rbeFadeDown 0.6s 0.28s both;
 }
 
 /* ════════════════════════════════════════════
-   FORM LABEL
+   FIELD LABEL
    ════════════════════════════════════════════ */
 .rbe-label {
-  display: block;
-  text-align: left;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: rgba(212,175,55,0.75);
-  margin-bottom: 7px;
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 8px;
 }
+.rbe-label i { color: rgba(212,175,55,0.70); font-size: 13px; }
 
 /* ════════════════════════════════════════════
-   INPUT GROUP
+   INPUT
    ════════════════════════════════════════════ */
 .rbe-input-group {
-  border: 1.5px solid rgba(212,175,55,0.30) !important;
-  border-radius: 12px !important;
+  border: 1px solid rgba(255,255,255,0.14) !important;
+  border-radius: 14px !important;
   overflow: hidden;
-  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
-  background: rgba(255,255,255,0.055) !important;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  background: rgba(255,255,255,0.08) !important;
 }
 .rbe-input-group:focus-within {
-  border-color: rgba(212,175,55,0.80) !important;
+  border-color: rgba(212,175,55,0.75) !important;
   box-shadow: 0 0 0 3px rgba(212,175,55,0.12) !important;
-  background: rgba(255,255,255,0.09) !important;
+  background: rgba(255,255,255,0.12) !important;
 }
 .rbe-input-group .input-group-text {
   background: transparent !important;
   border: none !important;
-  color: rgba(212,175,55,0.80) !important;
-  font-size: 17px;
-  padding: 0 14px;
+  color: rgba(212,175,55,0.75) !important;
+  font-size: 17px; padding: 0 14px;
 }
 .rbe-input-group .form-control {
   background: transparent !important;
-  border: none !important;
-  outline: none !important;
+  border: none !important; outline: none !important;
   box-shadow: none !important;
   color: #fff !important;
   font-family: 'Poppins', sans-serif !important;
-  font-size: 14px !important;
-  font-weight: 500 !important;
+  font-size: 14px !important; font-weight: 500 !important;
   padding: 13px 6px !important;
 }
 .rbe-input-group .form-control::placeholder {
@@ -181,13 +162,11 @@
 }
 .rbe-input-group .form-control:focus {
   background: transparent !important;
-  box-shadow: none !important;
-  color: #fff !important;
+  box-shadow: none !important; color: #fff !important;
 }
 .rbe-input-group .form-control.is-invalid,
 .rbe-input-group .form-control.is-valid {
-  box-shadow: none !important;
-  background-image: none !important;
+  box-shadow: none !important; background-image: none !important;
 }
 
 /* ════════════════════════════════════════════
@@ -197,38 +176,34 @@
   position: relative;
   padding: 15px !important;
   background: linear-gradient(135deg,
-    #7b5200 0%, #D4AF37 30%, #f5d060 50%, #D4AF37 70%, #7b5200 100%
+    #8b6200 0%, #D4AF37 25%, #f7e070 50%, #D4AF37 75%, #8b6200 100%
   ) !important;
   background-size: 200% 100% !important;
   border: none !important;
-  border-radius: 12px !important;
+  border-radius: 14px !important;
   color: #1a0030 !important;
   font-family: 'Poppins', sans-serif !important;
-  font-size: 15px !important;
-  font-weight: 900 !important;
-  letter-spacing: 3px !important;
-  text-transform: uppercase !important;
+  font-size: 15px !important; font-weight: 900 !important;
+  letter-spacing: 3px !important; text-transform: uppercase !important;
   overflow: hidden;
-  box-shadow: 0 4px 24px rgba(212,175,55,0.45), inset 0 1px 0 rgba(255,255,255,0.25) !important;
+  box-shadow: 0 4px 28px rgba(212,175,55,0.50), inset 0 1px 0 rgba(255,255,255,0.30) !important;
   transition: background-position 0.4s, box-shadow 0.3s, transform 0.15s !important;
 }
 .rbe-login-btn::after {
   content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(255,255,255,0.20) 0%, transparent 55%);
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, transparent 50%);
   pointer-events: none;
 }
 .rbe-login-btn:hover:not(:disabled) {
   background-position: 100% 0 !important;
-  box-shadow: 0 6px 36px rgba(212,175,55,0.68) !important;
-  transform: translateY(-2px);
-  color: #1a0030 !important;
+  box-shadow: 0 6px 36px rgba(212,175,55,0.72) !important;
+  transform: translateY(-2px); color: #1a0030 !important;
 }
 .rbe-login-btn:active:not(:disabled) { transform: translateY(0) !important; }
 .rbe-login-btn:disabled { opacity: 0.72 !important; }
 .rbe-login-btn:focus {
-  box-shadow: 0 4px 24px rgba(212,175,55,0.45) !important;
+  box-shadow: 0 4px 28px rgba(212,175,55,0.50) !important;
   color: #1a0030 !important;
 }
 
@@ -236,98 +211,67 @@
 .rbe-spin { display:inline-block; animation: rbeSpin 0.75s linear infinite; }
 @keyframes rbeSpin { to { transform: rotate(360deg); } }
 
-/* ── Keyframes ───────────────────────────────── */
-@keyframes rbeFadeDown {
-  from { opacity:0; transform: translateY(-10px); }
-  to   { opacity:1; transform: translateY(0); }
-}
-
 /* ════════════════════════════════════════════
    PREMIUM TOAST
    ════════════════════════════════════════════ */
-.rbe-toast {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  min-width: 300px;
-  max-width: 340px;
-}
+.rbe-toast { display:flex; flex-direction:column; gap:0; min-width:290px; max-width:330px; }
 
-/* Top gold bar */
 .rbe-toast-bar {
   height: 3px;
-  background: linear-gradient(90deg, #7b5200, #D4AF37, #f5d060, #cc44ff, #7b5200);
+  background: linear-gradient(90deg,#8b6200,#D4AF37,#f7e070,#dd55ff,#8b6200);
   background-size: 200% 100%;
-  border-radius: 99px;
-  margin-bottom: 14px;
-  animation: rbeToastBar 2s linear infinite;
+  border-radius: 99px; margin-bottom: 14px;
+  animation: rbeBarMove 2s linear infinite;
 }
-@keyframes rbeToastBar {
+@keyframes rbeBarMove {
   0%   { background-position: 0%   0; }
   100% { background-position: 200% 0; }
 }
 
-/* Header row */
 .rbe-toast-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
+  display:flex; align-items:center; gap:10px; margin-bottom:8px;
 }
 .rbe-toast-icon {
-  width: 36px; height: 36px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(138,43,226,0.15));
-  border: 1px solid rgba(212,175,55,0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 17px;
-  flex-shrink: 0;
-  box-shadow: 0 0 12px rgba(212,175,55,0.20);
+  width:38px; height:38px; border-radius:50%;
+  background: linear-gradient(135deg,rgba(212,175,55,0.18),rgba(138,43,226,0.18));
+  border: 1.5px solid rgba(212,175,55,0.40);
+  display:flex; align-items:center; justify-content:center;
+  font-size:17px; flex-shrink:0;
+  box-shadow: 0 0 14px rgba(212,175,55,0.22);
+  animation: rbeIconPulse 2s ease-in-out infinite;
+}
+@keyframes rbeIconPulse {
+  0%,100% { box-shadow: 0 0 10px rgba(212,175,55,0.20); }
+  50%     { box-shadow: 0 0 22px rgba(212,175,55,0.50); }
 }
 .rbe-toast-title {
-  font-size: 14px;
-  font-weight: 800;
-  color: #D4AF37;
-  letter-spacing: 0.3px;
-  line-height: 1.2;
-  text-shadow: 0 0 10px rgba(212,175,55,0.4);
+  font-size:14px; font-weight:800; color:#F0C040;
+  letter-spacing:0.3px; line-height:1.3;
+  text-shadow: 0 0 12px rgba(240,192,64,0.45);
 }
 
-/* Body */
 .rbe-toast-body {
-  font-size: 12px;
-  color: rgba(255,255,255,0.60);
-  line-height: 1.6;
-  margin-bottom: 14px;
-  padding-left: 46px;
+  font-size:12px; color:rgba(255,255,255,0.55);
+  line-height:1.6; margin-bottom:14px; padding-left:48px;
 }
 
-/* WhatsApp button */
 .rbe-toast-wa {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: linear-gradient(135deg, #075e54, #128c7e, #25d366);
-  color: #fff !important;
-  padding: 10px 18px;
-  border-radius: 10px;
-  text-decoration: none !important;
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.3px;
-  box-shadow: 0 4px 16px rgba(37,211,102,0.30);
+  display:flex; align-items:center; gap:8px;
+  background: linear-gradient(135deg,#075e54,#128c7e 50%,#25d366);
+  color:#fff !important;
+  padding:11px 16px; border-radius:12px;
+  text-decoration:none !important;
+  font-weight:700; font-size:13px;
+  box-shadow: 0 4px 18px rgba(37,211,102,0.32);
   transition: transform 0.15s, box-shadow 0.2s;
-  margin-left: 46px;
+  margin-left:48px;
 }
-.rbe-toast-wa:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(37,211,102,0.45);
-}
-.rbe-toast-wa i { font-size: 16px; }
-.rbe-toast-wa-num {
-  font-size: 11px;
-  opacity: 0.85;
-  margin-left: auto;
+.rbe-toast-wa:hover { transform:translateY(-2px); box-shadow:0 6px 24px rgba(37,211,102,0.48); }
+.rbe-toast-wa i { font-size:17px; }
+.rbe-toast-wa-num { font-size:11px; opacity:0.80; margin-left:auto; }
+
+/* ── Shared keyframes ────────────────────────── */
+@keyframes rbeFadeDown {
+  from { opacity:0; transform:translateY(-10px); }
+  to   { opacity:1; transform:translateY(0); }
 }
